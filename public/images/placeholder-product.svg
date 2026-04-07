@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#EDE6D6"/>
+  <circle cx="200" cy="160" r="40" fill="#C8A54A" opacity="0.3"/>
+  <path d="M180 200 Q200 170 220 200 Q240 170 260 200 L260 260 Q220 280 180 260 Z" fill="#5B7B56" opacity="0.4"/>
+  <circle cx="200" cy="140" r="20" fill="#B5382A" opacity="0.4"/>
+  <circle cx="193" cy="135" r="3" fill="#F5F0E8" opacity="0.6"/>
+  <circle cx="207" cy="142" r="2.5" fill="#F5F0E8" opacity="0.6"/>
+  <circle cx="198" cy="148" r="2" fill="#F5F0E8" opacity="0.6"/>
+  <text x="200" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#5B7B56" opacity="0.5">Nay Artesanatos</text>
+</svg>
