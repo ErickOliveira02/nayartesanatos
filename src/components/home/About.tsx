@@ -8,22 +8,22 @@ const PILLARS = [
   {
     icon: Moon,
     title: "Magia Natural",
-    description: "Uma magia suave, conectada a natureza e a intuicao.",
+    description: "Uma magia suave, conectada a natureza e a intuição.",
   },
   {
     icon: Leaf,
     title: "Floresta Encantada",
-    description: "Um universo visual de refugio, fantasia e aconchego.",
+    description: "Um universo visual de refúgio, fantasia e aconchego.",
   },
   {
     icon: Sparkles,
-    title: "Mundo Fantastico",
-    description: "Fadas, duendes, criaturas e elementos imaginarios.",
+    title: "Mundo Fantástico",
+    description: "Fadas, duendes, criaturas e elementos imaginários.",
   },
   {
     icon: Heart,
-    title: "Misterio Acolhedor",
-    description: "Algo magico, seguro, delicado e envolvente.",
+    title: "Mistério Acolhedor",
+    description: "Algo mágico, seguro, delicado e envolvente.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function About() {
             <div className="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full bg-forest overflow-hidden ring-4 ring-gold/20">
               <Image
                 src="/images/logo.jpg"
-                alt="Nay Artesanatos Misticos"
+                alt="Nay Artesanatos Místicos"
                 width={224}
                 height={224}
                 className="w-full h-full object-cover"
@@ -66,16 +66,16 @@ export default function About() {
             <h2 className="font-display text-4xl sm:text-5xl text-gold mt-3 leading-tight">
               Arte que nasce da
               <br />
-              <span className="text-gold">intuicao</span>
+              <span className="text-gold">intuição</span>
             </h2>
             <p className="mt-6 text-bark/70 leading-relaxed">
-              A Nay Artesanatos Misticos e uma marca de artesanato autoral que transforma
-              imaginacao, natureza e simbolismo em pecas unicas feitas a mao. Inspirada na
-              magia antiga, na delicadeza do invisivel e na estetica da floresta encantada.
+              A Nay Artesanatos Místicos é uma marca de artesanato autoral que transforma
+              imaginação, natureza e simbolismo em peças únicas feitas à mão. Inspirada na
+              magia antiga, na delicadeza do invisível e na estética da floresta encantada.
             </p>
             <p className="mt-4 text-bark/70 leading-relaxed">
-              Cada peca carrega um pouco de misterio, acolhimento e intencao — como se
-              fosse parte de um pequeno mundo magico acessivel no cotidiano.
+              Cada peça carrega um pouco de mistério, acolhimento e intenção — como se
+              fosse parte de um pequeno mundo mágico acessível no cotidiano.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-6">

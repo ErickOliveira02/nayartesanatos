@@ -19,13 +19,13 @@ export default function FeaturedProducts() {
           className="text-center mb-14"
         >
           <span className="text-xs uppercase tracking-[0.3em] text-gold font-medium">
-            Colecao
+            Coleção
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gold mt-3">
-            Pecas em Destaque
+            Peças em Destaque
           </h2>
           <p className="mt-4 text-bark/60 max-w-md mx-auto">
-            Cada criacao e unica e irrepetivel, feita com atencao aos detalhes e
+            Cada criação é única e irrepetível, feita com atenção aos detalhes e
             acabamento cuidadoso.
           </p>
         </motion.div>

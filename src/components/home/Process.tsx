@@ -6,13 +6,13 @@ import { Lightbulb, Hand, Clock, Paintbrush, CheckCircle } from "lucide-react";
 const STEPS = [
   {
     icon: Lightbulb,
-    title: "Criacao",
-    description: "Planejamento e conceito da peca, respeitando a identidade mistica.",
+    title: "Criação",
+    description: "Planejamento e conceito da peça, respeitando a identidade mística.",
   },
   {
     icon: Hand,
     title: "Modelagem",
-    description: "Cada forma e esculpida manualmente com cuidado e atencao.",
+    description: "Cada forma é esculpida manualmente com cuidado e atenção.",
   },
   {
     icon: Clock,
@@ -22,12 +22,12 @@ const STEPS = [
   {
     icon: Paintbrush,
     title: "Pintura",
-    description: "Cores e detalhes aplicados a mao com acabamento artesanal.",
+    description: "Cores e detalhes aplicados à mão com acabamento artesanal.",
   },
   {
     icon: CheckCircle,
-    title: "Finalizacao",
-    description: "Revisao final, acabamento e preparacao para envio.",
+    title: "Finalização",
+    description: "Revisão final, acabamento e preparação para envio.",
   },
 ];
 
@@ -45,10 +45,10 @@ export default function Process() {
             Processo
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gold mt-3">
-            Como Cada Peca Nasce
+            Como Cada Peça Nasce
           </h2>
           <p className="mt-4 text-bark/60 max-w-md mx-auto">
-            Por ser artesanal, cada etapa e respeitada com tempo e dedicacao,
+            Por ser artesanal, cada etapa é respeitada com tempo e dedicação,
             garantindo exclusividade.
           </p>
         </motion.div>

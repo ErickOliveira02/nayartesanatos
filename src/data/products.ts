@@ -5,7 +5,7 @@ export const products: Product[] = [
     id: "casinha-fada-01",
     name: "Casinha de Fada no Pote",
     description:
-      "Pequeno cenario encantado dentro de um pote de vidro, com detalhes de cogumelos, musgo e uma casinha de fada iluminada. Perfeita para decoracao ou presente especial.",
+      "Pequeno cenário encantado dentro de um pote de vidro, com detalhes de cogumelos, musgo e uma casinha de fada iluminada. Perfeita para decoração ou presente especial.",
     price: 89.9,
     category: "casinhas-magicas",
     images: ["/images/placeholder-product.svg"],
@@ -17,7 +17,7 @@ export const products: Product[] = [
     id: "casinha-duende-02",
     name: "Casinha de Duende Encantada",
     description:
-      "Cenario em miniatura com uma casinha de duende cercada por vegetacao magica, pedras e elementos naturais. Cada peca e unica.",
+      "Cenário em miniatura com uma casinha de duende cercada por vegetação mágica, pedras e elementos naturais. Cada peça é única.",
     price: 129.9,
     category: "casinhas-magicas",
     images: ["/images/placeholder-product.svg"],
@@ -29,7 +29,7 @@ export const products: Product[] = [
     id: "fada-biscuit-01",
     name: "Fada da Floresta",
     description:
-      "Boneca de biscuit (ceramica fria) representando uma fada da floresta com asas delicadas e detalhes pintados a mao.",
+      "Boneca de biscuit (cerâmica fria) representando uma fada da floresta com asas delicadas e detalhes pintados à mão.",
     price: 65.0,
     category: "bonecos-biscuit",
     images: ["/images/placeholder-product.svg"],
@@ -39,9 +39,9 @@ export const products: Product[] = [
   },
   {
     id: "duende-biscuit-02",
-    name: "Duende Guardiao",
+    name: "Duende Guardião",
     description:
-      "Pequeno duende guardiao feito em biscuit, com expressao unica e detalhes artesanais. Peca decorativa ou colecionavel.",
+      "Pequeno duende guardião feito em biscuit, com expressão única e detalhes artesanais. Peça decorativa ou colecionável.",
     price: 55.0,
     category: "bonecos-biscuit",
     images: ["/images/placeholder-product.svg"],
@@ -51,9 +51,9 @@ export const products: Product[] = [
   },
   {
     id: "cinzeiro-cogumelo-01",
-    name: "Cinzeiro Cogumelo Mistico",
+    name: "Cinzeiro Cogumelo Místico",
     description:
-      "Cinzeiro artesanal com design de cogumelo mistico. Une funcionalidade e arte em uma peca unica e encantadora.",
+      "Cinzeiro artesanal com design de cogumelo místico. Une funcionalidade e arte em uma peça única e encantadora.",
     price: 45.0,
     category: "cinzeiros",
     images: ["/images/placeholder-product.svg"],
@@ -65,7 +65,7 @@ export const products: Product[] = [
     id: "cinzeiro-tronco-02",
     name: "Cinzeiro Tronco Encantado",
     description:
-      "Cinzeiro esculpido como um tronco de arvore magica, com detalhes de folhas e musgo. Funcional e decorativo.",
+      "Cinzeiro esculpido como um tronco de árvore mágica, com detalhes de folhas e musgo. Funcional e decorativo.",
     price: 55.0,
     category: "cinzeiros",
     images: ["/images/placeholder-product.svg"],
@@ -75,9 +75,9 @@ export const products: Product[] = [
   },
   {
     id: "incensario-lua-01",
-    name: "Incensario Lua Crescente",
+    name: "Incensário Lua Crescente",
     description:
-      "Porta-incenso em formato de lua crescente com detalhes dourados. Transforma o momento de acender incenso em um ritual magico.",
+      "Porta-incenso em formato de lua crescente com detalhes dourados. Transforma o momento de acender incenso em um ritual mágico.",
     price: 42.0,
     category: "incensarios",
     images: ["/images/placeholder-product.svg"],
@@ -87,9 +87,9 @@ export const products: Product[] = [
   },
   {
     id: "incensario-cascata-02",
-    name: "Incensario Cascata Mistica",
+    name: "Incensário Cascata Mística",
     description:
-      "Incensario de cascata com tema mistico. A fumaca desce como uma cachoeira encantada, criando um efeito visual hipnotizante.",
+      "Incensário de cascata com tema místico. A fumaça desce como uma cachoeira encantada, criando um efeito visual hipnotizante.",
     price: 75.0,
     category: "incensarios",
     images: ["/images/placeholder-product.svg"],
@@ -99,9 +99,9 @@ export const products: Product[] = [
   },
   {
     id: "decorativo-altar-01",
-    name: "Mini Altar Mistico",
+    name: "Mini Altar Místico",
     description:
-      "Peca decorativa para compor altares e espacos espirituais. Feita com elementos naturais e simbolismo magico.",
+      "Peça decorativa para compor altares e espaços espirituais. Feita com elementos naturais e simbolismo mágico.",
     price: 98.0,
     category: "decorativos",
     images: ["/images/placeholder-product.svg"],
@@ -123,9 +123,9 @@ export const products: Product[] = [
   },
   {
     id: "personalizado-01",
-    name: "Peca Personalizada",
+    name: "Peça Personalizada",
     description:
-      "Encomende uma peca exclusiva! Escolha o tema, cores e estilo. Cada criacao e feita sob medida, respeitando a identidade mistica da marca.",
+      "Encomende uma peça exclusiva! Escolha o tema, cores e estilo. Cada criação é feita sob medida, respeitando a identidade mística da marca.",
     price: 150.0,
     category: "personalizados",
     images: ["/images/placeholder-product.svg"],

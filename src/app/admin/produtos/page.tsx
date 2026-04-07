@@ -30,7 +30,6 @@ interface ProductForm {
   description: string;
   price: number;
   category: ProductCategory;
-  image_url: string;
   featured: boolean;
   customizable: boolean;
   inStock: boolean;
@@ -41,11 +40,12 @@ const EMPTY_FORM: ProductForm = {
   description: "",
   price: 0,
   category: "decorativos",
-  image_url: "",
   featured: false,
   customizable: false,
   inStock: true,
 };
+
+const MAX_IMAGES = 3;
 
 export default function AdminProdutosPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -57,9 +57,12 @@ export default function AdminProdutosPage() {
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<ProductForm>(EMPTY_FORM);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Suporte a 3 imagens
+  const [imagePreviews, setImagePreviews] = useState<(string | null)[]>([null, null, null]);
+  const [imageFiles, setImageFiles] = useState<(File | null)[]>([null, null, null]);
+  const [existingPaths, setExistingPaths] = useState<string[]>([]);
+  const fileInputRefs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];
 
   useEffect(() => {
     loadProducts();
@@ -83,10 +86,15 @@ export default function AdminProdutosPage() {
     return matchCategory && matchSearch;
   });
 
+  function resetImages() {
+    setImagePreviews([null, null, null]);
+    setImageFiles([null, null, null]);
+    setExistingPaths([]);
+  }
+
   function openCreate() {
     setForm(EMPTY_FORM);
-    setImagePreview(null);
-    setImageFile(null);
+    resetImages();
     setCreating(true);
     setEditing(null);
   }
@@ -97,22 +105,50 @@ export default function AdminProdutosPage() {
       description: product.description,
       price: product.price,
       category: product.category,
-      image_url: product.images[0] || "",
       featured: product.featured,
       customizable: product.customizable,
       inStock: product.inStock,
     });
-    setImagePreview(product.images[0] || null);
-    setImageFile(null);
+
+    const previews: (string | null)[] = [null, null, null];
+    const paths: string[] = [];
+    product.images.forEach((img, i) => {
+      if (i < MAX_IMAGES && img && !img.includes("placeholder")) {
+        previews[i] = img;
+        paths[i] = img;
+      }
+    });
+    setImagePreviews(previews);
+    setExistingPaths(paths);
+    setImageFiles([null, null, null]);
     setEditing(product);
     setCreating(false);
   }
 
-  function handleImageSelect(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleImageSelect(index: number, e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    setImageFile(file);
-    setImagePreview(URL.createObjectURL(file));
+    const newFiles = [...imageFiles];
+    newFiles[index] = file;
+    setImageFiles(newFiles);
+
+    const newPreviews = [...imagePreviews];
+    newPreviews[index] = URL.createObjectURL(file);
+    setImagePreviews(newPreviews);
+  }
+
+  function removeImage(index: number) {
+    const newFiles = [...imageFiles];
+    newFiles[index] = null;
+    setImageFiles(newFiles);
+
+    const newPreviews = [...imagePreviews];
+    newPreviews[index] = null;
+    setImagePreviews(newPreviews);
+
+    const newPaths = [...existingPaths];
+    newPaths[index] = "";
+    setExistingPaths(newPaths);
   }
 
   async function handleSave() {
@@ -120,27 +156,46 @@ export default function AdminProdutosPage() {
     setSaving(true);
 
     try {
-      let imageUrl = form.image_url;
+      const uploadedPaths: string[] = [];
 
-      if (imageFile) {
-        imageUrl = await uploadProductImage(imageFile);
+      for (let i = 0; i < MAX_IMAGES; i++) {
+        if (imageFiles[i]) {
+          const path = await uploadProductImage(imageFiles[i]!);
+          uploadedPaths.push(path);
+        } else if (existingPaths[i]) {
+          // Extrair o path do storage da URL completa
+          const url = existingPaths[i];
+          const storagePrefix = "/storage/v1/object/public/product-images/";
+          const idx = url.indexOf(storagePrefix);
+          if (idx !== -1) {
+            uploadedPaths.push(url.substring(idx + storagePrefix.length));
+          } else if (!url.startsWith("http") && !url.startsWith("/")) {
+            uploadedPaths.push(url);
+          }
+        }
       }
 
+      const imageUrlValue =
+        uploadedPaths.length > 1
+          ? JSON.stringify(uploadedPaths)
+          : uploadedPaths[0] || "";
+
       if (creating) {
-        const newProduct = await createProduct({ ...form, image_url: imageUrl });
+        const newProduct = await createProduct({ ...form, image_url: imageUrlValue });
         setProducts((prev) => [newProduct, ...prev]);
       } else if (editing) {
         const updated = await updateProduct(editing.id, {
           ...form,
-          image_url: imageUrl,
+          image_url: imageUrlValue,
         });
         setProducts((prev) =>
           prev.map((p) => (p.id === editing.id ? updated : p))
         );
       }
       closeForm();
-    } catch (err) {
-      alert("Erro ao salvar produto. Verifique se o banco esta configurado.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      alert(`Erro ao salvar: ${msg}`);
     } finally {
       setSaving(false);
     }
@@ -160,8 +215,7 @@ export default function AdminProdutosPage() {
     setEditing(null);
     setCreating(false);
     setForm(EMPTY_FORM);
-    setImagePreview(null);
-    setImageFile(null);
+    resetImages();
   }
 
   const showForm = creating || editing !== null;
@@ -254,41 +308,59 @@ export default function AdminProdutosPage() {
               </div>
 
               <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
-                {/* Image upload */}
+                {/* 3 Image uploads */}
                 <div>
-                  <label className="block text-sm font-medium text-bark/80 mb-1">
-                    Imagem do Produto
+                  <label className="block text-sm font-medium text-bark/80 mb-2">
+                    Imagens do Produto (até 3)
                   </label>
-                  <div
-                    onClick={() => fileInputRef.current?.click()}
-                    className="relative w-full h-48 rounded-xl border-2 border-dashed border-cream hover:border-gold/40 transition-colors cursor-pointer overflow-hidden bg-parchment flex items-center justify-center"
-                  >
-                    {imagePreview ? (
-                      <Image
-                        src={imagePreview}
-                        alt="Preview"
-                        fill
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="text-center">
-                        <Upload className="w-8 h-8 text-bark/30 mx-auto" />
-                        <p className="text-xs text-bark/40 mt-2">
-                          Clique para enviar uma imagem
-                        </p>
-                        <p className="text-[10px] text-bark/30 mt-1">
-                          JPG, PNG ou WebP (max 5MB)
-                        </p>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[0, 1, 2].map((idx) => (
+                      <div key={idx} className="relative">
+                        <div
+                          onClick={() => fileInputRefs[idx].current?.click()}
+                          className="relative aspect-square rounded-xl border-2 border-dashed border-cream hover:border-gold/40 transition-colors cursor-pointer overflow-hidden bg-parchment flex items-center justify-center"
+                        >
+                          {imagePreviews[idx] ? (
+                            <Image
+                              src={imagePreviews[idx]!}
+                              alt={`Imagem ${idx + 1}`}
+                              fill
+                              sizes="150px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="text-center p-2">
+                              <Upload className="w-5 h-5 text-bark/30 mx-auto" />
+                              <p className="text-[9px] text-bark/30 mt-1">
+                                {idx === 0 ? "Principal" : `Foto ${idx + 1}`}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                        {imagePreviews[idx] && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeImage(idx);
+                            }}
+                            className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-mushroom text-white rounded-full flex items-center justify-center text-xs hover:bg-mushroom-light z-10"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                        <input
+                          ref={fileInputRefs[idx]}
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={(e) => handleImageSelect(idx, e)}
+                          className="hidden"
+                        />
                       </div>
-                    )}
+                    ))}
                   </div>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleImageSelect}
-                    className="hidden"
-                  />
+                  <p className="text-[10px] text-bark/30 mt-1.5">
+                    JPG, PNG ou WebP (máx. 10MB cada)
+                  </p>
                 </div>
 
                 <div>
@@ -306,14 +378,14 @@ export default function AdminProdutosPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-bark/80 mb-1">
-                    Descricao
+                    Descrição
                   </label>
                   <textarea
                     value={form.description}
                     onChange={(e) =>
                       setForm({ ...form, description: e.target.value })
                     }
-                    placeholder="Descricao da peca..."
+                    placeholder="Descrição da peça..."
                     rows={3}
                     className="w-full px-4 py-2.5 bg-parchment border border-cream rounded-xl text-sm text-bark placeholder:text-bark/30 focus:outline-none focus:border-gold transition-all resize-none"
                   />
@@ -322,7 +394,7 @@ export default function AdminProdutosPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-bark/80 mb-1">
-                      Preco (R$) *
+                      Preço (R$) *
                     </label>
                     <input
                       type="number"
@@ -372,7 +444,7 @@ export default function AdminProdutosPage() {
                       }
                       className="w-4 h-4 rounded accent-gold"
                     />
-                    <span className="text-sm text-bark/80">Disponivel</span>
+                    <span className="text-sm text-bark/80">Disponível</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -394,7 +466,7 @@ export default function AdminProdutosPage() {
                       }
                       className="w-4 h-4 rounded accent-gold"
                     />
-                    <span className="text-sm text-bark/80">Personalizavel</span>
+                    <span className="text-sm text-bark/80">Personalizável</span>
                   </label>
                 </div>
               </div>
@@ -445,7 +517,7 @@ export default function AdminProdutosPage() {
                 Excluir Produto?
               </h3>
               <p className="text-sm text-bark/50 mt-2">
-                Essa acao nao pode ser desfeita.
+                Essa ação não pode ser desfeita.
               </p>
               <div className="flex gap-3 mt-6">
                 <button
@@ -489,13 +561,13 @@ export default function AdminProdutosPage() {
                     Categoria
                   </th>
                   <th className="text-left text-xs font-medium text-bark/50 uppercase tracking-wider px-6 py-3">
-                    Preco
+                    Preço
                   </th>
                   <th className="text-left text-xs font-medium text-bark/50 uppercase tracking-wider px-6 py-3 hidden sm:table-cell">
                     Status
                   </th>
                   <th className="text-right text-xs font-medium text-bark/50 uppercase tracking-wider px-6 py-3">
-                    Acoes
+                    Ações
                   </th>
                 </tr>
               </thead>
@@ -528,11 +600,7 @@ export default function AdminProdutosPage() {
                             {product.name}
                           </span>
                           <span className="text-xs text-bark/40 sm:hidden">
-                            {
-                              CATEGORY_LABELS[
-                                product.category as ProductCategory
-                              ]
-                            }
+                            {CATEGORY_LABELS[product.category as ProductCategory]}
                           </span>
                         </div>
                       </div>
@@ -556,7 +624,7 @@ export default function AdminProdutosPage() {
                             : "bg-mushroom/20 text-mushroom"
                         )}
                       >
-                        {product.inStock ? "Disponivel" : "Esgotado"}
+                        {product.inStock ? "Disponível" : "Esgotado"}
                       </span>
                     </td>
                     <td className="px-6 py-4">

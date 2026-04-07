@@ -47,18 +47,18 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/20 text-gold text-xs font-medium tracking-wider uppercase mb-8"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Feito a mao com intencao
+            Feito à mão com intenção
           </motion.div>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-light text-bark-light leading-[0.95] tracking-tight">
             Pequenos mundos
             <br />
-            <span className="font-semibold text-gold">magicos</span>
+            <span className="font-semibold text-gold">mágicos</span>
           </h1>
 
           <p className="mt-6 text-sage/80 text-lg sm:text-xl max-w-lg mx-auto leading-relaxed font-light">
-            Artesanato mistico que transforma imaginacao em forma.
-            Cada peca carrega historia, intencao e um toque de magia.
+            Artesanato místico que transforma imaginação em forma.
+            Cada peça carrega história, intenção e um toque de magia.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -72,7 +72,7 @@ export default function Hero() {
               href="/orcamento"
               className="px-8 py-3.5 border border-sage/30 text-sage hover:border-gold hover:text-gold font-medium rounded-full transition-all duration-300"
             >
-              Fazer Orcamento
+              Fazer Orçamento
             </Link>
           </div>
         </motion.div>

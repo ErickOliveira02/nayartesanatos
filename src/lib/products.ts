@@ -1,4 +1,4 @@
-import { supabase, getImageUrl } from "./supabase";
+import { supabase, parseImageUrls } from "./supabase";
 import { Product, ProductCategory } from "@/types";
 
 interface DBProduct {
@@ -22,7 +22,7 @@ function mapDBProduct(row: DBProduct): Product {
     description: row.description,
     price: row.price,
     category: row.category as ProductCategory,
-    images: [getImageUrl(row.image_url)],
+    images: parseImageUrls(row.image_url),
     featured: row.featured,
     customizable: row.customizable,
     inStock: row.in_stock,

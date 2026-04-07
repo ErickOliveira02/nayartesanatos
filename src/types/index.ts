@@ -19,11 +19,11 @@ export type ProductCategory =
   | "personalizados";
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
-  "casinhas-magicas": "Casinhas Magicas",
+  "casinhas-magicas": "Casinhas Mágicas",
   "bonecos-biscuit": "Bonecos de Biscuit",
-  cinzeiros: "Cinzeiros Misticos",
-  incensarios: "Incensarios",
-  decorativos: "Pecas Decorativas",
+  cinzeiros: "Cinzeiros Místicos",
+  incensarios: "Incensários",
+  decorativos: "Peças Decorativas",
   personalizados: "Personalizados",
 };
 

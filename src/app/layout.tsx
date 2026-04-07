@@ -19,18 +19,18 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nay Artesanatos Misticos | Pequenos mundos magicos feitos a mao",
+  title: "Nay Artesanatos Místicos | Pequenos mundos mágicos feitos à mão",
   description:
-    "Artesanato autoral mistico: casinhas magicas, bonecos de biscuit, incensarios, cinzeiros e pecas decorativas feitas a mao com amor e intencao.",
+    "Artesanato autoral místico: casinhas mágicas, bonecos de biscuit, incensários, cinzeiros e peças decorativas feitas à mão com amor e intenção.",
   keywords: [
     "artesanato",
-    "mistico",
+    "místico",
     "biscuit",
-    "decoracao",
+    "decoração",
     "fadas",
     "cogumelos",
-    "incensario",
-    "feito a mao",
+    "incensário",
+    "feito à mão",
   ],
 };
 
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <Header />
         <main className="flex-1">{children}</main>
